@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite this preprint."
+type: generic
+title: "The strict Borel hierarchy of Hausdorff gauge profiles"
+authors:
+  - family-names: Nie
+    given-names: Zirun
+version: "1.0"
+date-released: "2026-12-12"
+url: "https://ghoulrabbit.github.io/hausdorff-profile-hierarchy/"
+repository-code: "https://github.com/GhoulRabbit/hausdorff-profile-hierarchy"

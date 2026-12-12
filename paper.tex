@@ -1,0 +1,472 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\usepackage{microtype}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{2^\omega}
+\newcommand{\R}{\mathbb R}
+\newcommand{\up}{\upharpoonright}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\Prob}{\mathcal P}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Prof}{\operatorname{Prof}}
+\newcommand{\Sig}[1]{\symbfup{\Sigma}^{0}_{#1}}
+\newcommand{\Pir}[1]{\symbfup{\Pi}^{0}_{#1}}
+\newcommand{\supp}{\operatorname{supp}}
+\hypersetup{pdftitle={The strict Borel hierarchy of Hausdorff gauge profiles},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries The strict Borel hierarchy of Hausdorff gauge profiles\par}
+\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
+12 December 2026 \quad Version 1.0
+\end{center}
+\noindent\textbf{Abstract.}
+For every nonzero countable ordinal $\xi$ there is a $\Pir{\xi}$ set on the line whose positive Hausdorff gauges differ from those of every $\Sig{\xi}$ set in every Euclidean space. This answers a question of Harrington and Slaman. One compact family of regularly varying gauges, confined to an arbitrarily slowly widening band on either side of a prescribed gauge of index $0<s<1$, suffices at all ranks. The main result is a rank preservation theorem under an inclusion of profiles. Its proof converts a failure of Borel definability into many almost disjoint probability measures over nearby parameters. A mixture of their restrictions obeys a new Frostman bound at scales where the prescribed compact set has cheap covers. Without the inclusion hypothesis, the very same family of probes reads every analytic set from $G_\delta$ sets.
+
+\section{The rank of a profile}
+
+Two subsets of the line can have the same Hausdorff dimension and very different Hausdorff measures. How much of the descriptive complexity of a set can one recover by retaining just the distinction between zero and positive measure for every gauge?
+
+A gauge is a continuous nondecreasing function $h$ on $[0,\infty)$, zero at zero and positive elsewhere. Write
+\[
+ \HH^h(A)=\lim_{\delta\downarrow0}\inf\left\{
+ \sum_i h(\operatorname{diam}U_i):
+ A\subseteq\bigcup_i U_i,\quad \operatorname{diam}U_i\le\delta\right\},
+\]
+where the covers are countable. For a family $\GG$ of gauges put
+\[
+ \Prof_{\GG}(A)=\{h\in\GG:\HH^h(A)>0\}.
+\]
+Omitting $\GG$ means that all gauges are used. We write $\Sig{\xi},\Pir{\xi}$ for the additive and multiplicative Borel classes, starting with the open and closed sets.
+
+Slaman raised the question of independence of the properness of the hierarchy for these profiles \cite[Problem~1(3)]{tian}. Harrington and Slaman \cite[Question~1.2]{hs} ask if new profiles occur cofinally among Borel sets. They prove a separation at every level against subsets of the given set. They identify the first open case for unrestricted representatives as the possible realization of every Borel profile by a $\Sig{3}$ set.
+
+\begin{theorem}\label{main}
+In ZFC, for each $1\le\xi<\omega_1$ there is a $\Pir{\xi}$ set $A\subseteq[0,1]$ such that
+\[
+ \Prof_{\GG}(A)\ne\Prof_{\GG}(B)
+ \quad\text{for every } d\ge1 \text{ and every } B\in\Sig{\xi}(\R^d).
+\]
+The same compact family $\GG$ works for every $\xi$ and $d$. There is also an analytic $A\subseteq[0,1]$ whose restricted profile has no Borel representative in any $\R^d$.
+\end{theorem}
+
+In particular the classes of full profiles of $\Sig{\xi}$ sets on the line increase strictly at every successor step, since $\Pir{\xi}\subseteq\Sig{\xi+1}$. A difference on $\GG$ gives a difference of full profiles.
+
+Here are the choices available in Theorem~\ref{main}. A gauge $h_0$ is regularly varying at zero with index $s$ if $h_0(cr)/h_0(r)\to c^s$ as $r\downarrow0$ for each $c>0$. Fix any such $h_0$ with $0<s<1$, any function $L(r)\to\infty$ at zero, and either sign $\tau\in\{-1,1\}$. We can require that all $h\in\GG$ be strictly increasing, be regularly varying with index $s$, and satisfy
+\begin{equation}\label{band}
+  \inf_{h\in\GG}\left(\frac{h(r)}{h_0(r)}\right)^\tau
+       \longrightarrow\infty,\qquad
+  \sup_{h\in\GG}\left(\frac{h(r)}{h_0(r)}\right)^\tau
+       \le L(r)\quad\text{for all sufficiently small }r .
+\end{equation}
+The regular variation limits are uniform over $\GG$. Compactness refers to uniform convergence on compact intervals. Every example $A$ in the theorem can have Hausdorff and packing dimension $s$.
+
+\subsection{The obstruction to replacing a set}
+
+For the central assertion use $Z=\C$ as a parameter space. With a continuous family $z\mapsto h_z$ define the trace
+\[
+ \Tr(B)=\{z\in Z:\HH^{h_z}(B)>0\}.
+\]
+The fibers constructed by Harrington and Slaman \cite[Lemma~4.3]{hs} let one read a parameter set from a trace. Earlier work of the author \cite{fixed} gave simultaneous Hausdorff and packing detection at a fixed dimension with regularly varying gauges. Both arguments for Borel rank use the location of the competing set inside the given compact set. For an arbitrary competitor even a $G_\delta$ set can have a non-Borel trace. We will exhibit this obstruction for our own probes.
+
+\begin{theorem}[Rank preservation]\label{rank}
+There are a family $\GG$ as in \eqref{band}, continuous probes $(h_z)_{z\in Z}$ in $\GG$, a compact set $K\subseteq[0,1]$, and a continuous surjection $\pi:K\to Z$ with the following properties.
+\begin{enumerate}
+\item For every $E\subseteq Z$ one has $\Tr(\pi^{-1}(E))=E$.
+\item Let $Y$ be Polish and let $B\in\Sig{\xi}(Y\times\R^d)$, $1\le\xi<\omega_1$. Write $B_y=\{x:(y,x)\in B\}$. If
+\begin{equation}\label{inc}
+ \Prof_{\GG}\left(\bigcup_{y\in Y}B_y\right)\subseteq \Prof_{\GG}(K),
+\end{equation}
+then $\{(y,z):z\in\Tr(B_y)\}$ belongs to $\Sig{\xi}(Y\times Z)$.
+\item For every analytic $E\subseteq Z$ there is a $G_\delta$ subset $D$ of $[0,1]$ with $\Tr(D)=E$.
+\end{enumerate}
+\end{theorem}
+
+For one set take $Y$ to be a singleton. Condition \eqref{inc} tests only gauges giving $K$ measure zero. The probes themselves give $K$ positive measure. The interaction between these two groups of gauges is essential.
+
+\begin{proof}[Deduction of Theorem~\ref{main}]
+Choose $E\in\Pir{\xi}(Z)\setminus\Sig{\xi}(Z)$ by the strict Borel hierarchy theorem \cite[\S22]{kechris}. Put $A=\pi^{-1}(E)$. Since $K$ is closed, $A$ is $\Pir{\xi}$ on the line. Equality of the restricted profiles of $B$ and $A$ implies both \eqref{inc} and $\Tr(B)=E$, contradicting part~2. For the analytic assertion use an analytic non-Borel $E$ and apply the same reasoning at the rank of a putative Borel representative. The dimension assertion follows from Lemma~\ref{fiber} below.
+\end{proof}
+
+For example, identify $Z$ with the space of binary matrices with countably many rows and columns. Take $E$ to consist of the matrices with finitely many ones in each row. This is a $\Pir{3}$ set. Every $\Pir{3}$ subset of $Z$ reduces continuously to it. Indeed, write the subset as $\bigcap_i\bigcup_j F_{ij}$ with $F_{ij}$ closed. For input $x$ at stage $n$ let the candidate in row $i$ be the least $j\le n$ with $[x\up n]\cap F_{ij}\ne\varnothing$, or $n+1$ if none exists. Write a one when the candidate changes and a zero otherwise. Each bit depends on a finite prefix. The candidate eventually stabilizes precisely when $x$ lies in some $F_{ij}$ for that row. Thus the strictness of the Borel hierarchy gives $E\notin\Sig{3}$. For this explicit $E$, even a countable union of $G_\delta$ sets anywhere in Euclidean space fails to realize the profile of $\pi^{-1}(E)$.
+
+The proof of rank preservation has two independent ingredients. First, a compact family of probability measures supports low-rank tests on Borel sets if one allows a precise alternative to successful testing. The alternative supplies arbitrarily many disjoint clopen sets, each carrying almost the whole mass of a different measure at one parameter. We handle both parities of the finite Borel hierarchy to avoid a shift of one level. Second, these splittings can be repeated on a tree. We choose the spatial scale \emph{after} the disjoint sets are found, and then separate the parameters at still finer scales. The number of pieces seen in space can thus greatly exceed the number of parameter prefixes. This inequality gives a gauge violating \eqref{inc}.
+
+\section{A Borel test with a disjointness alternative}
+
+Let $T$ be Polish and $X$ compact metrizable and zero-dimensional. The space $\Prob(X)$ of Borel probability measures has the weak topology and is compact metrizable. Let $R\subseteq T\times\Prob(X)$ be closed. For $D\subseteq T\times X$ write $D_t$ for its section. We want to detect the presence in $R_t$ of a probability giving positive mass to $D_t$.
+
+\subsection{A test built from closed sets}
+
+Use an expression for $D$ built from closed sets by countable increasing unions and countable decreasing intersections, with a well-founded expression tree. For $0<q<1$ define a set $J_q(D,R)\subseteq T$ using this expression. At a closed leaf $F$ use
+\begin{equation}\label{closedleaf}
+ J_q(F,R)=\{t:\exists\mu\in R_t\ \ \mu(F_t)\ge q\}.
+\end{equation}
+At a union or intersection take the same operation on the tests with the same $q$. We keep the expression fixed when changing $q$. The test is monotone under inclusion of $R$ and decreasing in $q$.
+
+The set in \eqref{closedleaf} is closed. Indeed if $(t_j,\mu_j)\to(t,\mu)$ then $\delta_{t_j}\otimes\mu_j\to\delta_t\otimes\mu$ weakly. The measures are supported on the product of a convergent sequence with its limit and $X$, a compact space. The closed-set inequality gives upper semicontinuity, and projection along $\Prob(X)$ preserves closedness.
+
+\begin{lemma}\label{test}
+For every expression as above the following statements hold.
+\begin{enumerate}
+\item If some $\mu\in R_t$ satisfies $\mu(D_t)>q$, then $t\in J_q(D,R)$.
+\item If $t\in J_q(D,R)$ and $\lambda$ is any finite Borel measure on $X$, then for each $\eta>0$ there exist a closed $F\subseteq X$ and a $\nu\in R_t$ with
+\begin{equation}\label{escape}
+ \nu(F)\ge q,\qquad \lambda(F)\le\lambda(D_t)+\eta .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For part~1 a strict inequality survives passage to some member at an increasing union and to every member at a decreasing intersection. At a leaf it implies the required weak inequality.
+
+For part~2 start at a node whose test holds. At an increasing union choose a child where the test holds. Its section has $\lambda$-measure no larger than that of the current section. At a decreasing intersection every child passes. Choose one with section of measure at most $2^{-j-1}\eta$ above that of the current section, where $j$ is the depth starting at zero. This uses finiteness of $\lambda$. The descent reaches a leaf in finitely many steps by well-foundedness. Its section and the measure from \eqref{closedleaf} satisfy \eqref{escape}.
+\end{proof}
+
+The use of an arbitrary finite $\lambda$ lets the closed set avoid several earlier measures at once. This handles a loss of compactness at any number of intervening intersections.
+
+\begin{lemma}\label{levels}
+For $D\in\Sig{\xi}$, an expression can be chosen such that $J_q(D,R)$ is $\Sig{\xi}$ whenever $\xi$ is even finite or $\xi\ge\omega$. The choice is independent of $R$ and $q$.
+\end{lemma}
+\begin{proof}
+In the usual description of a $\Sig{\xi}$ set above level one, take finite initial unions of the multiplicative pieces. This makes the sequence increasing and each finite union still lies in a multiplicative class of index less than $\xi$. Dually take finite initial intersections at multiplicative nodes.
+
+For $\Sig{2}$ use an increasing union of closed sets. Decreasing intersections give the assertion for $\Pir{3}$, increasing unions then give $\Sig{4}$, and so on. For a general finite level, replacing open leaves by increasing unions of closed sets costs at most one level, giving respectively $\Sig{n+1}$ and $\Pir{n+1}$ as upper bounds at level $n$. At the limit $\omega$ every child still has finite rank, so both additive and multiplicative bounds hold with no increase. Transfinite induction gives the same conclusion at every larger countable ordinal. All these statements apply to the tests because the leaves remain closed.
+\end{proof}
+
+\subsection{Almost full mass on disjoint sets}
+
+For $0<a<1$ and a positive integer $m$ let $S_{m,a}(R)$ be the set of $t$ for which there are disjoint clopen sets $V_1,\ldots,V_m\subseteq X$ and $\nu_i\in R_t$ satisfying
+\[
+ \nu_i(V_i)>a\qquad(1\le i\le m).
+\]
+There are just countably many clopens. Evaluation on a clopen is continuous, so by replacing $>a$ with $\ge b$ for rational $b>a$ and projecting along the compact space $\Prob(X)^m$, we see that $S_{m,a}(R)$ is $F_\sigma$.
+
+\begin{lemma}\label{large}
+Suppose $a<q<1$, $t\in J_q(D,R)$ and $\mu(D_t)=0$ for all $\mu\in R_t$. Then $t\in S_{m,a}(R)$ for every $m$.
+\end{lemma}
+\begin{proof}
+Fix $\eta<(q-a)/(2m)$, $\eta>0$. Apply Lemma~\ref{test} successively with $\lambda=\sum_{k<i}\nu_k$ to obtain closed $F_i$ and $\nu_i\in R_t$ such that
+\[
+ \nu_i(F_i)\ge q,\qquad \sum_{k<i}\nu_k(F_i)\le\eta .
+\]
+Removing $\bigcup_{j>i}F_j$ from $F_i$ loses at most $(m-i)\eta$ of $\nu_i$. The resulting disjoint Borel sets each contain a compact set of the corresponding measure greater than $a$. Separate these finitely many compact sets by disjoint clopens.
+\end{proof}
+
+A second version will apply to the complement of a multiplicative piece. In this version the desired measures lie close to one fixed measure. The order in which we remove overlaps changes.
+
+\begin{lemma}\label{near}
+Suppose $\mu\in R_t$, $\mu(D_t)=0$ and $a<q<1$. Let $\mathcal L$ be a countable family of closed subsets of $\Prob(X)$ such that every neighborhood of any point contains a member containing that point in its interior. Write $R^L=R\cap(T\times L)$. Suppose
+\[
+ t\in J_q(D,R^L)\qquad\text{whenever }L\in\mathcal L
+ \text{ and }\mu\in\operatorname{int}L .
+\]
+Then $t\in S_{m,a}(R)$ for every $m$.
+\end{lemma}
+\begin{proof}
+Put $\eta=(q-a)/(4m)$. At step $i$ let $V$ be the union of the earlier clopens, each chosen with $\mu$-measure less than $\eta$. Choose $L$ around $\mu$ so that every $\nu\in L$ has $\nu(V)<m\eta$. Apply Lemma~\ref{test} with $R^L$, $\lambda=\mu$ and error $\eta/2$. We obtain a closed $F$ with $\mu(F)\le\eta/2$ and $\nu_i(F)\ge q$ for some $\nu_i\in R_t\cap L$. The compact set $F\setminus V$ has $\nu_i$-measure greater than $a$. It has a clopen neighborhood $V_i$ disjoint from $V$ of $\mu$-measure less than $\eta$. This completes the induction.
+\end{proof}
+
+\section{A closed relation from a difficult projection}
+
+The next result produces local splittings over parameter values that can depend on the neighborhood. We use a Polish space of witnesses to keep its limits inside the original relation.
+
+\begin{proposition}\label{local}
+Let $2\le\xi<\omega_1$. Let $B\in\Sig{\xi}(T\times X)$ and let $R_n\subseteq T\times\Prob(X)$, $n\ge1$, be closed. Suppose the two sets
+\begin{align*}
+ &\{t:\exists n\,\exists\mu\in(R_n)_t\quad\mu(B_t)=1\},\\
+ &\{t:\exists n\,\exists\mu\in(R_n)_t\quad\mu(B_t)>0\}
+\end{align*}
+are equal, with common value $E$. For finite odd $\xi\ge3$ suppose also that $B=\bigcup_j B^j$, $B^j\in\Pir{\xi-1}$, and every $t\in E$ has a witness giving full mass to some $B^j_t$.
+
+If $E\notin\Sig{\xi}(T)$, there exist an $n$, a nonempty Polish space $W$ and a continuous map
+\[
+ w\longmapsto (t_w,\mu_w)\in R_n,\qquad \mu_w(B_{t_w})=1 ,
+\]
+with the following property. For each nonempty open $U\subseteq W$, $m\ge1$ and $0<a<1$, there are a single $t_*\in T$, disjoint clopens $V_1,\ldots,V_m$ and probabilities $\nu_i$ with
+\begin{equation}\label{localsplit}
+ (t_*,\nu_i)\in\overline{\{(t_w,\mu_w):w\in U\}},
+ \qquad \nu_i(V_i)>a\quad(1\le i\le m).
+\end{equation}
+At $\xi=2$ the antecedent $E\notin\Sig{2}$ never holds.
+\end{proposition}
+
+\begin{proof}
+For $\xi=2$ write $B$ as a countable union of closed sets. Apply \eqref{closedleaf} to each, with $q$ ranging over positive rationals less than one, and take the union over $n$. This gives $E$.
+
+For the remaining levels call a subset of $E$ small if it is contained in some $\Sig{\xi}$ subset of $T$ contained in $E$. This is a $\sigma$-ideal and $E$ is not small. Choose $n$ such that the projection of the full-mass witnesses in $R_n$ is not small. In the odd finite case choose $n,j$ together so the same holds with $B^j$ in place of $B$. In what follows let $B'$ denote $B^j$ in that case and $B$ otherwise.
+
+The set of pairs $(t,\mu)\in R_n$ with $\mu(B'_t)=1$ is Borel. Indeed $(t,\mu)\mapsto\mu(D_t)$ is Borel for Borel $D$, by a monotone class argument starting with rectangles. Give the witness set a finer Polish topology with its original Borel sets \cite[\S13]{kechris}. Delete the union of the basic open sets whose $T$-projections are small. The rest $W$ is closed in the Polish topology, nonempty, and each nonempty relatively open $U$ has projection that is not small. To see the last assertion, take a basic open set meeting $W$ inside $U$. The part deleted from this basic open set has small projection. The two coordinate maps on $W$ are continuous.
+
+Fix $U,m,a$, choose $a<q<1$, and let
+\[
+ R=\overline{\{(t_w,\mu_w):w\in U\}}\subseteq R_n .
+\]
+Thus a positive-mass witness for $B'$ in $R_t$ always gives $t\in E$, including at points added by closure.
+
+\emph{Even finite and infinite levels.}
+Use the expression of Lemma~\ref{levels} for $B$. The set
+\[
+ J_q(B,R)\setminus S_{m,a}(R)
+\]
+is $\Sig{\xi}$ because $\xi\ge 3$ and $S_{m,a}(R)$ is $F_\sigma$. It is contained in $E$ by Lemma~\ref{large}. The projection of $U$ lies in $J_q(B,R)$ by Lemma~\ref{test} and is not small. Therefore some point of this projection belongs to $S_{m,a}(R)$, as required.
+
+\emph{Odd finite levels.}
+Now $D=(T\times X)\setminus B'$ is $\Sig{\xi-1}$ with $\xi-1$ even. Take $\mathcal L$ as in Lemma~\ref{near}, for instance closed balls with centers in a countable dense set and positive rational radii. For $L\in\mathcal L$ the set
+\begin{equation}\label{negative}
+ \{t:(R^L)_t\ne\varnothing\}\setminus J_q(D,R^L)
+\end{equation}
+is $\Pir{\xi-1}$ by compactness and Lemma~\ref{levels}. Every $t$ in \eqref{negative} lies in $E$. In fact each $\nu\in(R^L)_t$ has $\nu(D_t)\le q$ by Lemma~\ref{test}, so $\nu(B'_t)\ge1-q>0$. The union of \eqref{negative} over $L$ is small. Choose $w\in U$ whose parameter lies outside this union. The hypotheses of Lemma~\ref{near} hold with $t=t_w$ and $\mu=\mu_w$. This gives \eqref{localsplit}.
+\end{proof}
+
+The argument at the first unsettled additive level, $\xi=3$, uses only closed leaves and increasing unions in the test for $D$. The use of neighborhoods of a single witness in \eqref{negative} is what keeps the exceptional set at the third level.
+
+\section{A compact family of gauges}
+
+We construct probes, with two different intervals of scales in each block. On the first interval a specified clopen set of parameters has a larger gauge than its complement. On the second, every probe has the same value at each scale. We include additional gauges that may decrease relative to this common value.
+
+\subsection{Scales}
+
+Let $u=-\log_2 r$. For all sufficiently large integers $n$, interpolate $b(n)=-\log_2 h_0(2^{-n})$ linearly between consecutive integers. Its slopes tend to $s$. Monotonicity of $h_0$ gives
+\begin{equation}\label{bapprox}
+ b(u)=-\log_2 h_0(2^{-u})+O(1),\qquad b(u)/u\longrightarrow s .
+\end{equation}
+Choose $\delta=\min(s,1-s)/10$. Let $v_k$, $k\ge1$, be a sequence of nonempty finite binary strings with $|v_k|\le k$ in which each string recurs infinitely often. For example concatenate the lists of all strings of lengths one through $j$ for $j=1,2,\ldots$. Write $[v]$ for the cylinder specified by $v$.
+
+Choose an integer $M>100/\delta$ and put $\ell_k=Mk^4$. Choose successively integers $n_k$ so large that
+\[
+ n_{k+1}-n_k\ge 7\ell_k,\qquad
+ \log_2 L(2^{-u})\ge 10(k+1)^2\quad(u\ge n_k).
+\]
+Take $n_1$ large enough that the slopes of $b$ from there on differ from $s$ by at most $\delta$, and $|(b(n_1)-3\tau)/n_1-s|\le\delta$. Let $a(u)$ be linear between the values $a(n_k)=3k^2$. Put
+\[
+ p(u)=b(u)-\tau a(u)\quad (u\ge n_1).
+\]
+Join $(0,0)$ to $(n_1,p(n_1))$ by a line segment.
+
+On block $[n_k,n_{k+1}]$ take two triangular functions $P_k,Q_k$, zero off their indicated intervals, linear on each side of the midpoint and equal to one at the midpoint. Their supports and midpoints are
+\[
+\begin{array}{c|c|c}
+ &\text{support}&\text{midpoint}\\ \hline
+ P_k &[n_k+\ell_k,n_k+3\ell_k]&b_k=n_k+2\ell_k\\
+ Q_k &[n_k+4\ell_k,n_k+6\ell_k]&c_k=n_k+5\ell_k .
+\end{array}
+\]
+For independent choices $e_k\in\{0,1\}$ and $d_k\in\{0,1,\ldots,k\}$, let
+\begin{equation}\label{exponent}
+ F(u)=p(u)-\sum_{k\ge1} e_k k^2 P_k(u)+\sum_{k\ge1} d_k Q_k(u),
+ \qquad h(2^{-u})=2^{-F(u)}\quad(u\ge0).
+\end{equation}
+Set $h(0)=0$ and $h(r)=r^s$ for $r\ge1$. Take $\GG$ to consist of these gauges. For the probe $h_z$ use
+\[
+ e_k=\mathbf 1_{[v_k]}(z),\qquad d_k=0 .
+\]
+Denote its exponent by $F_z$.
+
+\begin{lemma}\label{regular}
+The family $\GG$ has all the properties specified in \eqref{band} and the paragraph containing it. The function $z\mapsto h_z$ is continuous.
+\end{lemma}
+\begin{proof}
+The slopes of $a$ have absolute value at most $3(2k+1)/(7\ell_k)$ on block $k$. The two tent terms have disjoint interiors of support and slopes in absolute value at most $k^2/\ell_k$. Hence all slopes of $F$ are in $[s-3\delta,s+3\delta]\subset(0,1)$ and converge uniformly to $s$ at infinity. Thus all gauges are strictly increasing and the log ratio for a fixed change of scale converges uniformly to the one for $r^s$. The slopes also show that changing a radius by a fixed factor changes every gauge by a uniformly bounded factor.
+
+On block $k$, by \eqref{bapprox} the logarithm to base two of $(h/h_0)^\tau$ is between $2k^2-O(1)$ and $3(k+1)^2+k^2+O(1)$. This proves \eqref{band}. The coefficient space is a countable product of finite discrete spaces. On radii bounded away from zero just finitely many coordinates matter, and the bound $h(r)\le r^{s-3\delta}$ on $[0,1]$ gives uniform control at zero. This proves compactness and the asserted continuity.
+\end{proof}
+
+\subsection{Fibers and their covers}
+
+We work with binary digit positions $1,2,\ldots$. For a specified $z\in Z$ declare position $n$ free if
+\[
+ \lfloor F_z(n)\rfloor-\lfloor F_z(n-1)\rfloor=1.
+\]
+All other positions are fixed. The difference is always zero or one. The first $\ell_k$ positions after $n_k$ have the same free pattern for every $z$, since $F_z=p$ there. At least four are fixed, as follows by summing the slope bound $s+3\delta<1$ on that interval. Use the first four fixed positions in order for
+\begin{equation}\label{digits}
+ z(k),\quad w(k),\quad 0,\quad 1 ,
+\end{equation}
+where $w\in Z$ is an optional second parameter. Set every other fixed bit to zero. Insert an arbitrary infinite string of data into the free positions, in order. There are infinitely many by the lower slope bound.
+
+These rules define a continuous injection from $Z\times Z\times Z$ to $[0,1]$, taking $(z,w,\text{data})$ to its binary value. The last two markers in \eqref{digits} exclude both possible tails of a dyadic expansion. One can recover both parameters and then the data. Thus the map is a homeomorphism onto its compact image $\widetilde K$. Write $K$ for the part with $w$ constantly zero and let $\pi$ recover $z$ on $K$. Put $K_E=\pi^{-1}(E)$ for $E\subseteq Z$ and $K_z=K_{\{z\}}$. For a string $v$ let $\widetilde K_{[v]}$ denote the part of $\widetilde K$ with $z\in[v]$.
+
+\begin{lemma}\label{fiber}
+For each fixed pair $(z,w)$ the corresponding data fiber has positive finite $\HH^{h_z}$-measure. The following cover bounds hold.
+\begin{enumerate}
+\item At depth $b_k$ the set $\widetilde K_{[v_k]}$ is covered by at most
+\[
+ 2^{2k+p(b_k)-k^2}
+\]
+dyadic intervals of length $2^{-b_k}$.
+\item At depth $c_k$ the part of $K$ over any one parameter cylinder of length $k$ is covered by at most $2^{p(c_k)}$ dyadic intervals of length $2^{-c_k}$.
+\end{enumerate}
+In particular $\Tr(K_E)=E$ for arbitrary $E$, and every nonempty $K_E$ has Hausdorff and packing dimension $s$.
+\end{lemma}
+\begin{proof}
+At fixed $(z,w)$ the number of depth-$n$ intervals is $2^{\lfloor F_z(n)\rfloor}$. Their total $h_z$-cost is at most one. Fair independent free bits assign each interval mass $2^{-\lfloor F_z(n)\rfloor}\le2h_z(2^{-n})$. A set of diameter between $2^{-n-1}$ and $2^{-n}$ meets at most three depth-$n$ intervals, and Lemma~\ref{regular} compares the two gauge values. The mass bound gives positivity.
+
+In block $k$ only the first $k$ bits of each parameter can affect the word so far. Over $[v_k]$ the exponent at $b_k$ is $p(b_k)-k^2$, giving the first bound after counting the parameter choices. At $c_k$ it is $p(c_k)$ for every parameter. Fixing the first $k$ bits of $z$ and taking $w$ constantly zero gives the second bound.
+
+For $z\notin[v]$, use the infinitely many blocks with $v_k=v$. The $h_z$-cost for $\widetilde K_{[v]}$ is at most $2^{2k-k^2}$ along these blocks, tending to zero. Countably many such cylinders exhaust the complement of $\{z\}$. This proves the trace assertion.
+
+Finally, uniformly in the parameters one has $F_z(n)=sn+o(n)$, and $k=o(n)$ for $n\in[n_k,n_{k+1}]$. Thus $\widetilde K$ has upper box dimension at most $s$. Each fiber has Hausdorff dimension at least $s$ by the mass bound with any exponent smaller than $s$. The dimension claims follow by the inequalities between Hausdorff, packing and upper box dimensions.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{rank}, parts 1 and 3]
+Part~1 was just proved. For analytic $E$ take a closed subset of $Z\times\omega^\omega$ with projection $E$. Identify $\omega^\omega$ with the $G_\delta$ set of binary strings with infinitely many ones by recording successive runs of zeros before ones. This gives a $G_\delta$ relation $D_0\subseteq Z\times Z$ with projection $E$. Keep exactly the pairs in $D_0$ in the definition of $\widetilde K$, with the data unrestricted. The resulting $D$ is $G_\delta$ in the compact space $\widetilde K$ and hence in the line. Each $z\in E$ has a whole data fiber. For $z\notin E$ the countable cover by the null sets $\widetilde K_{[v]}$ from Lemma~\ref{fiber} applies. Thus $\Tr(D)=E$.
+\end{proof}
+
+\section{Measures on the coding space of a cube}
+
+Fix $d\ge1$. Use the compact space $X=(\C)^d$, with each level-$n$ cylinder specifying the first $n$ bits in all $d$ coordinates. Its continuous binary evaluation map $\beta$ takes values in the unit cube. Translates of this map by integer vectors will also be denoted by $\beta$ when the cube is specified.
+
+We record two facts linking measures on $X$ to Euclidean Hausdorff measure. Constants in the estimates may depend on $d$. We use the classical compact-subset theorem for analytic sets of positive Hausdorff measure with a general gauge \cite[Theorem~1.7(1)]{hs}.
+
+\begin{lemma}\label{frost}
+Let $h\in\GG$. For a Borel subset $A$ of the cube, $\HH^h(A)>0$ if and only if some probability $\mu$ on $X$ gives $\beta^{-1}(A)$ full mass and, for some positive integer $N$, satisfies
+\begin{equation}\label{frostbound}
+ \mu(C)\le N h(2^{-n})\qquad
+    \text{for every level-}n\text{ cylinder }C,\quad n\ge0.
+\end{equation}
+A finite measure obeying \eqref{frostbound} and giving positive mass to $\beta^{-1}(A)$ suffices for the reverse implication.
+\end{lemma}
+\begin{proof}
+A set of positive diameter at most $2^{-n}$ meets at most $3^d$ closed dyadic cubes of side $2^{-n}$ in the given grid. Its preimage is therefore covered by at most that many cylinders, including alternate expansions. For diameters greater than $2^{-n-1}$ use the ratio bound from Lemma~\ref{regular}. Points have null preimage by letting $n$ tend to infinity. Applying the estimate to every member of a cover proves the reverse direction.
+
+For the forward direction take a compact $A_0\subseteq A$ of positive measure. Cover the compact set $\beta^{-1}(A_0)$ by cylinders and charge each level-$n$ cylinder $h(2^{-n})$. The infimum of costs is positive. Otherwise covers of costs tending to zero would use only levels tending uniformly to infinity, and their images, of diameters at most $\sqrt d\,2^{-n}$, would have costs tending to zero by the same ratio bound.
+
+Let $\gamma>0$ be this infimum. On the tree of cylinders meeting $\beta^{-1}(A_0)$ put capacity $h(2^{-n})$ at each level-$n$ node. At each finite truncation the maximum mass that can pass from the root to the leaves is at least $\gamma$. Indeed the recursion for this maximum at a node is the minimum of its capacity and the sum of the child maxima, with leaf value equal to capacity. This is also the recursion for minimum cost of a cut covering all the leaves and every such cut covers the compact set. A diagonal limit of flows of mass $\gamma$ gives consistent cylinder masses, hence a measure supported on the compact set. Divide by $\gamma$ and round the bound upwards to an integer.
+\end{proof}
+
+For $B\subseteq Y\times\R^d$ and a fixed cube let $T=Y\times Z$ and put
+\[
+ D=\{((y,z),x):(y,\beta(x))\in B\}\subseteq T\times X .
+\]
+Let $R_N$ consist of the pairs $((y,z),\mu)$ for which \eqref{frostbound} holds with $h=h_z$. Each $R_N$ is closed by continuity on cylinders. Lemma~\ref{frost} gives the equality of the two projections in Proposition~\ref{local} for $D$. At finite odd levels write $B$ as a union of its multiplicative pieces. Positivity on the cube gives positivity on one such piece by countable subadditivity, so the extra full-mass hypothesis holds too.
+
+\section{A mixture violating profile inclusion}
+
+Suppose $B\in\Sig{\xi}(Y\times\R^d)$ and the set of pairs $(y,z)$ with $\HH^{h_z}(B_y)>0$ fails to be $\Sig{\xi}$. At level one this is impossible. A nonempty open section has positive measure for every probe, since a small cube supports normalized volume obeying the gauge bound, and the projection of an open set is open. For $\xi\ge2$ it suffices to consider one closed unit cube with integer corner. Indeed the full trace is the countable union of the traces obtained in these cubes. Apply Proposition~\ref{local} to $D$ in a cube whose trace fails the bound. We obtain $N$, $W$, and continuous coordinates
+\[
+ w\longmapsto (y_w,z_w,\mu_w),\qquad
+ \mu_w(\beta^{-1}(B_{y_w}))=1,\qquad
+ \mu_w(C)\le N h_{z_w}(2^{-n})
+\]
+for every level-$n$ cylinder $C$. Fix a complete compatible metric on $W$.
+
+\subsection{The two orders of separation}
+
+Build a finitely branching tree of open subsets of $W$, with root $W$. At generation $j\ge1$ give every parent
+\[
+ m_j=2^j
+ \quad\text{children, and put}\quad
+ A_0=1,\qquad A_j=\prod_{i=1}^j m_i .
+\]
+Here $A_j$ counts nodes. Every nonroot node $s$ will have an open set $U_s$ with nonempty closure inside its parent's open set, of diameter at most $2^{-j}$, and a clopen set $V_s\subseteq X$. Sibling clopens are disjoint. Require
+\begin{equation}\label{retain}
+ \mu_w(V_s)>1-\epsilon_j\qquad (w\in\overline{U_s}),\qquad
+ \epsilon_j=2^{-j-2}.
+\end{equation}
+
+Suppose we have reached the parents at generation $j-1$. In each parent's open set invoke \eqref{localsplit} with $m=m_j$ and $a=1-\epsilon_j$. This provides the child clopens and one common limiting parameter $(y_*,z_*)$ per parent. All these choices are finite in number. Choose a block $k_j$ larger than every previous chosen block, with $k_j\ge j(j+1)/2$, so late that each child clopen is a union of cylinders at level $n_{k_j}+4\ell_{k_j}$.
+
+Only now choose the child open sets. In addition to \eqref{retain}, impose
+\begin{equation}\label{delay}
+ z_w\up k_j=z_*\up k_j\qquad(w\in\overline{U_s})
+\end{equation}
+using the limiting parameter for the parent of $s$. Each required neighborhood is available by the closure in \eqref{localsplit}, continuity of the coordinates and strictness of the clopen mass bound. Shrink an open ball around a witness so that its closure satisfies all the conditions and the diameter requirement.
+
+Let $\Omega=\prod_{j\ge1}\{1,\ldots,m_j\}$ with the product $\lambda$ of the uniform probabilities. For a branch $\omega$, the nested closures specify one point $w(\omega)$ of $W$ by completeness. This map is continuous. Write $\mu_\omega,z_\omega,y_\omega$ for the corresponding coordinates. The set
+\[
+ P=\{z_\omega:\omega\in\Omega\}\subseteq Z
+\]
+is compact. By \eqref{delay} at most $A_{j-1}$ strings of length $k_j$ occur in $P$, although there are $A_j$ nodes at that generation.
+
+\subsection{Retaining the mass}
+
+Put
+\[
+ D_\omega=\bigcap_{j\ge1}V_{\omega\up j},\qquad
+ \nu(H)=\int_\Omega \mu_\omega(H\cap D_\omega)\,d\lambda(\omega)
+ \quad(H\subseteq X\text{ Borel}).
+\]
+The membership relation for $D_\omega$ is closed and the kernel is continuous before restriction. Integration therefore defines a finite Borel measure, by the monotone class theorem. By \eqref{retain},
+\[
+ \nu(X)\ge 1-\sum_{j\ge1}\epsilon_j=3/4.
+\]
+Every Borel set containing $\beta^{-1}(\bigcup_y B_y)$ has full $\nu$-measure, since this holds for each restricted measure in the integral.
+
+For all level-$n$ cylinders we have
+\begin{equation}\label{plain}
+ \nu(C)\le N\sup_{z\in P}h_z(2^{-n}).
+\end{equation}
+A stronger bound holds throughout the support of $Q_{k_j}$. At such a level $n$, $C$ can meet $D_\omega$ for branches through at most one node at generation $j$. Indeed two different nodes first diverge at some generation $i\le j$, where the sibling clopens are disjoint unions of cylinders of a level at most $n$. This argument needs disjointness only between siblings. The branches through one generation-$j$ node have probability $1/A_j$. Every probe has exponent $p(n)$ on this interval. Hence
+\begin{equation}\label{gain}
+ \nu(C)\le \frac{N}{A_j}\,2^{-p(n)}
+ \quad\text{if } n\in\supp Q_{k_j}.
+\end{equation}
+
+\subsection{One gauge for the entire compact set}
+
+Define $g\in\GG$ in \eqref{exponent} by
+\begin{equation}\label{lastchoice}
+ e_k=\mathbf 1_{\{[v_k]\cap P\ne\varnothing\}},\qquad
+ d_{k_j}=\log_2 A_j=\frac{j(j+1)}2,\qquad d_k=0 \text{ at all other blocks}.
+\end{equation}
+The depth is allowed by the choice of $k_j$. Away from the selected $Q$ intervals, $g$ is the pointwise supremum of $h_z$ for $z\in P$, since at most one tent is active. On the selected intervals it is at least $2^{-p(n)}/A_j$ at dyadic radii $2^{-n}$. Equations \eqref{plain} and \eqref{gain} give
+\[
+ \nu(C)\le N g(2^{-n})
+\]
+at every level. Consequently $\HH^g(\bigcup_y B_y)>0$. Indeed, if this union had measure zero, a Borel null hull would have preimage of full $\nu$-measure, contradicting Lemma~\ref{frost}. One may obtain a hull by enlarging members of covers slightly to open sets and using continuity of $g$.
+
+We show $\HH^g(K)=0$. For any cylinder $[v]$ disjoint from $P$, take blocks with $v_k=v$. At depth $b_k$ the gauge is $2^{-p(b_k)}$, so the first cover in Lemma~\ref{fiber} has cost at most $2^{2k-k^2}$. Thus $K_{Z\setminus P}$ is null because $P$ is closed and the cylinders form a countable base. For $K_P$ use the second cover in Lemma~\ref{fiber} at $c_{k_j}$. Its total cost is at most
+\begin{equation}\label{cancel}
+ \underbrace{A_{j-1}}_{\text{parameter prefixes}}\,
+  2^{p(c_{k_j})}\,
+ \underbrace{2^{-p(c_{k_j})}/A_j}_{\text{cost per interval}}
+   =2^{-j}.
+\end{equation}
+This proves the assertion and contradicts \eqref{inc}. Theorem~\ref{rank} is proved.
+
+\section{Consequences for the choice of gauges}
+
+\begin{corollary}\label{order}
+The map $E\mapsto\Prof_{\GG}(K_E)$ preserves and reflects inclusion on all subsets of $Z$. For every $2\le\xi<\omega_1$, this profile is realized by a $\Sig{\xi}$ set in some Euclidean space if and only if $E\in\Sig{\xi}(Z)$.
+\end{corollary}
+\begin{proof}
+Monotonicity gives preservation and the probes give reflection. The forward implication on ranks follows from Theorem~\ref{rank} as in the proof of Theorem~\ref{main}. If $E\in\Sig{\xi}$, then $K_E$ is relatively $\Sig{\xi}$ in the closed set $K$, hence $\Sig{\xi}$ on the line for $\xi\ge2$.
+\end{proof}
+
+Thus the ability to represent a profile is already as complicated as membership in the original additive class. The positive probes alone lose this property. For an analytic non-Borel $E$, part~3 of Theorem~\ref{rank} gives a $G_\delta$ set agreeing with $K_E$ on all probes, while the proof of part~2 produces a gauge $g$ null on all of $K$ and positive on that $G_\delta$ set.
+
+\begin{corollary}
+No countable family of gauges can replace $\GG$ in Theorem~\ref{main}. For a countable family and an analytic set there is always an $F_\sigma$ subset with the same restricted profile.
+\end{corollary}
+\begin{proof}
+For each positive gauge in the family choose a positive compact subset using the compact-subset theorem. Their union works by monotonicity, as observed in \cite[\S1.3]{hs}.
+\end{proof}
+
+The theorem distinguishes positivity of Hausdorff measures. Its proof uses the upper bound on mass at every sufficiently fine scale in \eqref{frostbound}. A bound along a subsequence depending on the point would not give \eqref{gain} on the full interval chosen after a split. In particular the argument leaves open the corresponding unrestricted rank problem for packing gauge profiles.
+
+\section*{Acknowledgment}
+Zirun Nie set the research goal of resolving a substantive open problem and requested special attention to mathematical logic. Astra, the GPT-6-family assistant in OpenAI Codex, identified the question, developed the Borel tests, the disjointness argument and the measure construction, checked related work, and wrote the manuscript and the accompanying finite checks. The paper owes the formulation and the starting idea of separated fibers to Harrington and Slaman. The key change in the proof came from choosing the common parameter prefix after the spatial separation in \eqref{localsplit}. The finite checks test the scale arithmetic, the two directions of disjointization and the cover cancellation. The infinite construction and the transfinite arguments are proved in the text.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{tian}
+G. Barmpalias, N. Bazhenov, C. T. Chong, W. Dai, S. Gao, J. L. Goh, J. He, K. M. Ng, A. Nies, T. Slaman, R. Thornton, W. Wang, J. Yu and L. Yu, \href{https://arxiv.org/abs/2507.03972v1}{Open problems in computability theory and descriptive set theory}, arXiv:2507.03972v1 (2025), \href{https://arxiv.org/pdf/2507.03972v1\#page=2}{Problem~1(3)}.
+\bibitem{hs}
+L. A. Harrington and T. A. Slaman, \href{https://math.berkeley.edu/~slaman/papers/gauge-profiles.html}{Gauge profiles and the Borel hierarchy}, manuscript dated 11 November 2026, Question~1.2, Theorem~1.7, Theorem~B and Lemma~4.3.
+\bibitem{kechris}
+A. S. Kechris, \href{https://doi.org/10.1007/978-1-4612-4190-4}{Classical Descriptive Set Theory}, Graduate Texts in Mathematics 156, Springer, 1995, especially \S\S13, 14 and 22.
+\bibitem{fixed}
+Z. Nie, \href{https://github.com/GhoulRabbit/regularly-varying-gauge-profiles}{Hausdorff and packing gauge profiles at a fixed Assouad dimension}, preprint dated 6 December 2026, Theorem~1.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,6 @@
+Exact piecewise linear scale and sign checks: 7920
+Disjoint sets after both orders of deletion: 1640
+Exhaustive minimum cut comparisons: 512
+Four-generation branches: 1024
+Mass and cover cancellation verified at 100 generations.
+All finite checks passed. These are not a formal verification of the theorems.
