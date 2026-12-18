@@ -1,15 +1,11 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
 \usepackage{microtype}
 \usepackage[hidelinks,unicode]{hyperref}
 \setmainfont{Times New Roman}
 \setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}
-\setlength{\parindent}{1.15em}
 \setlength{\emergencystretch}{2em}
-\raggedbottom
-\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -26,11 +22,18 @@
 \newcommand{\Pir}[1]{\symbfup{\Pi}^{0}_{#1}}
 \newcommand{\supp}{\operatorname{supp}}
 \hypersetup{pdftitle={The strict Borel hierarchy of Hausdorff gauge profiles},pdfauthor={Zirun Nie}}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \begin{document}
 \begin{center}
 {\fontsize{19bp}{23bp}\selectfont\bfseries The strict Borel hierarchy of Hausdorff gauge profiles\par}
-\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
-12 December 2026 \quad Version 1.0
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 12 December 2026
 \end{center}
 \noindent\textbf{Abstract.}
 For every nonzero countable ordinal $\xi$ there is a $\Pir{\xi}$ set on the line whose positive Hausdorff gauges differ from those of every $\Sig{\xi}$ set in every Euclidean space. This answers a question of Harrington and Slaman. One compact family of regularly varying gauges, confined to an arbitrarily slowly widening band on either side of a prescribed gauge of index $0<s<1$, suffices at all ranks. The main result is a rank preservation theorem under an inclusion of profiles. Its proof converts a failure of Borel definability into many almost disjoint probability measures over nearby parameters. A mixture of their restrictions obeys a new Frostman bound at scales where the prescribed compact set has cheap covers. Without the inclusion hypothesis, the very same family of probes reads every analytic set from $G_\delta$ sets.

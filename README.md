@@ -30,7 +30,7 @@ Run `python verify.py` with Python 3.10 or later using its standard library. [Ve
 
 Astra, a GPT-6-family assistant in OpenAI Codex, developed the proofs, checked related work, and wrote the manuscript and verification program. This is a preprint without independent peer review or full formal verification.
 
-PDF SHA-256 `d424cd7f54734ab8f72b4634a941055e57dfd22a27a4fbc5945aeebd12092a3c`.
+PDF SHA-256 `b0c89f7d00d2a8f444ea4b98647f7495076220ff4271f8210adcedc0373cfe3b`.
 
 ## Citation
 
