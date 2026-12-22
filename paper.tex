@@ -38,7 +38,7 @@
 \noindent\textbf{Abstract.}
 For every nonzero countable ordinal $\xi$ there is a $\Pir{\xi}$ set on the line whose positive Hausdorff gauges differ from those of every $\Sig{\xi}$ set in every Euclidean space. This answers a question of Harrington and Slaman. One compact family of regularly varying gauges, confined to an arbitrarily slowly widening band on either side of a prescribed gauge of index $0<s<1$, suffices at all ranks. The main result is a rank preservation theorem under an inclusion of profiles. Its proof converts a failure of Borel definability into many almost disjoint probability measures over nearby parameters. A mixture of their restrictions obeys a new Frostman bound at scales where the prescribed compact set has cheap covers. Without the inclusion hypothesis, the very same family of probes reads every analytic set from $G_\delta$ sets.
 
-\section{The rank of a profile}
+\section{Borel rank of Hausdorff gauge profiles}
 
 Two subsets of the line can have the same Hausdorff dimension and very different Hausdorff measures. How much of the descriptive complexity of a set can one recover by retaining just the distinction between zero and positive measure for every gauge?
 
@@ -239,7 +239,7 @@ The argument at the first unsettled additive level, $\xi=3$, uses only closed le
 
 We construct probes, with two different intervals of scales in each block. On the first interval a specified clopen set of parameters has a larger gauge than its complement. On the second, every probe has the same value at each scale. We include additional gauges that may decrease relative to this common value.
 
-\subsection{Scales}
+\subsection{Choice of scales}
 
 Let $u=-\log_2 r$. For all sufficiently large integers $n$, interpolate $b(n)=-\log_2 h_0(2^{-n})$ linearly between consecutive integers. Its slopes tend to $s$. Monotonicity of $h_0$ gives
 \begin{equation}\label{bapprox}
@@ -392,7 +392,7 @@ Let $\Omega=\prod_{j\ge1}\{1,\ldots,m_j\}$ with the product $\lambda$ of the uni
 \]
 is compact. By \eqref{delay} at most $A_{j-1}$ strings of length $k_j$ occur in $P$, although there are $A_j$ nodes at that generation.
 
-\subsection{Retaining the mass}
+\subsection{Preservation of mass}
 
 Put
 \[
@@ -459,7 +459,7 @@ For each positive gauge in the family choose a positive compact subset using the
 The theorem distinguishes positivity of Hausdorff measures. Its proof uses the upper bound on mass at every sufficiently fine scale in \eqref{frostbound}. A bound along a subsequence depending on the point would not give \eqref{gain} on the full interval chosen after a split. In particular the argument leaves open the corresponding unrestricted rank problem for packing gauge profiles.
 
 \section*{Acknowledgment}
-Zirun Nie set the research goal of resolving a substantive open problem and requested special attention to mathematical logic. Astra, the GPT-6-family assistant in OpenAI Codex, identified the question, developed the Borel tests, the disjointness argument and the measure construction, checked related work, and wrote the manuscript and the accompanying finite checks. The paper owes the formulation and the starting idea of separated fibers to Harrington and Slaman. The key change in the proof came from choosing the common parameter prefix after the spatial separation in \eqref{localsplit}. The finite checks test the scale arithmetic, the two directions of disjointization and the cover cancellation. The infinite construction and the transfinite arguments are proved in the text.
+I set the research goal of resolving a substantive open problem and requested special attention to mathematical logic. Astra, an AI assistant from OpenAI, identified the question, developed the Borel tests, the disjointness argument and the measure construction, checked related work, and wrote the manuscript and the accompanying finite checks. The paper owes the formulation and the starting idea of separated fibers to Harrington and Slaman. The key change in the proof came from choosing the common parameter prefix after the spatial separation in \eqref{localsplit}. The finite checks test the scale arithmetic, the two directions of disjointization and the cover cancellation. The infinite construction and the transfinite arguments are proved in the text. The model belonged to the GPT-6 family.
 
 \begin{thebibliography}{9}
 \raggedright
